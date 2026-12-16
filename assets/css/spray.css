@@ -1,0 +1,24 @@
+/* Como nasce um home spray */
+#spray{position:relative;z-index:2;background:#efe2d0;color:var(--ink)}
+.spst{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
+.spst video,.spst .spo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:center/cover no-repeat}
+.spst .spg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,238,226,.96),rgba(246,238,226,.86) 30%,rgba(246,238,226,.35) 46%,transparent 62%);pointer-events:none}
+.spbeats{position:relative;margin-top:-100vh;margin-top:-100dvh;z-index:2}
+.spsec{position:relative;height:100vh;overflow:hidden}
+.spsec.last{height:140vh}
+#spray h2,#spray p{margin:0}
+#spray .v-echo{color:#5E927A;opacity:1}
+#spray .v-copy{opacity:.9}
+#spray .v-btn{background:var(--ink);color:var(--cream)}
+#spray .v-slide i{background:linear-gradient(90deg,currentColor 0 48%,rgba(52,64,57,.3) 48%)}
+@media (max-width:820px),(max-aspect-ratio:1/1){
+ .spst video,.spst .spo{top:auto;bottom:0;height:max(50vh,calc(100vw*1.1*9/16))}
+ .spst .spg{background:linear-gradient(#efe2d0 calc(100% - max(50vh,100vw*1.1*9/16)),rgba(239,226,208,0) calc(100% - max(50vh,100vw*1.1*9/16) + max(50vh,100vw*1.1*9/16)*.28))}
+ #spray .v-crumb{left:20px!important;top:84px!important}
+ #spray .v-big{left:18px!important;top:110px!important;font-size:min(17vw,72px)!important}
+ #spray .v-echo{left:20px!important;top:calc(122px + min(17vw,72px)*.95)!important;font-size:min(8.5vw,34px)!important}
+ #spray .v-copy{left:20px!important;top:calc(140px + min(17vw,72px)*.95 + min(8.5vw,34px)*1.2)!important;width:min(300px,84vw)!important}
+ #spray .two .v-echo{top:calc(122px + min(17vw,72px)*1.8)!important}
+ #spray .two .v-copy{top:calc(140px + min(17vw,72px)*1.8 + min(8.5vw,34px)*1.2)!important}
+ #spray .v-cta{left:20px!important;top:calc(150px + min(17vw,72px)*1.8 + min(8.5vw,34px)*1.2 + 60px)!important}
+}

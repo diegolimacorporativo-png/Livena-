@@ -1,0 +1,24 @@
+/* Painel "Nosso ritual" e grade de fotos */
+.panel{position:absolute;left:0;top:0;width:100%;height:91vh;background:var(--cream);border-radius:calc(var(--u)*28) calc(var(--u)*28) 0 0;z-index:30;transform:translateY(100vh);will-change:transform}
+.panel>*{position:absolute;left:0;top:0}
+.ptitle{margin:0;transform-origin:0 0;font-weight:200;font-size:calc(var(--u)*104);line-height:.82;white-space:nowrap;color:var(--ink)}
+.ptitle b{font-weight:600}
+.pcopy{width:calc(var(--u)*430);margin:0;font-size:max(12px,calc(var(--u)*14.5));line-height:1.55;color:rgba(52,64,57,.85)}
+.pcopy.c{text-align:center}
+.pdisc{color:var(--ink);font-size:max(11px,calc(var(--u)*14))}
+.tile{border-radius:calc(var(--u)*14);overflow:hidden;box-shadow:0 calc(var(--u)*10) calc(var(--u)*30) rgba(36,44,39,.18);background:#d9d2c4}
+#tileL{background:#0d0d0c url(../img/vela-final.jpg) no-repeat;z-index:2;will-change:transform}
+#tileL .ic{opacity:var(--io,1)}
+.ic{position:absolute;top:calc(var(--u)*12);right:calc(var(--u)*12);width:max(22px,calc(var(--u)*26));height:max(22px,calc(var(--u)*26));border:1px solid #fff;border-radius:50%;display:grid;place-items:center;color:#fff}
+.ic svg{width:45%}
+.tcard{background:var(--ink);color:var(--cream);border-radius:calc(var(--u)*14);padding:calc(var(--u)*30);overflow:hidden}
+.tcard .plus{position:absolute;top:calc(var(--u)*14);right:calc(var(--u)*14);width:max(22px,calc(var(--u)*26));height:max(22px,calc(var(--u)*26));border:1px solid rgba(244,239,229,.6);border-radius:50%;display:grid;place-items:center}
+.tcard h3{margin:0;font-family:Lora,serif;font-weight:400;font-size:calc(var(--u)*33);line-height:1.18;padding-right:calc(var(--u)*30)}
+.tcard p{margin:calc(var(--u)*16) 0 0;font-size:max(11px,calc(var(--u)*13.5));line-height:1.55;opacity:.85;max-width:calc(var(--u)*330)}
+.tcard .lm{position:absolute;right:calc(var(--u)*30);bottom:calc(var(--u)*26);font-size:max(11px,calc(var(--u)*13));border-bottom:1px solid currentColor;padding-bottom:2px}
+@media (max-aspect-ratio:1/1){
+ .ptitle{font-size:calc(var(--u)*56)}
+ .pcopy{width:calc(var(--u)*300);font-size:max(12px,calc(var(--u)*13))}
+ .tcard{padding:calc(var(--u)*14)}.tcard h3{font-size:calc(var(--u)*19)}.tcard p{display:none}
+ .tcard .lm{right:calc(var(--u)*14);bottom:calc(var(--u)*12)}
+}
