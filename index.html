@@ -83,11 +83,14 @@ body{overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit;
 .pcard{left:2.3%;top:55.6%;width:22%;height:31.8%;z-index:11;border-radius:calc(var(--u)*14);overflow:hidden;background:#2a2e2a}
 .shot{position:absolute;inset:0;overflow:hidden;visibility:hidden}.shot.on{visibility:visible}
 .ph{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(var(--k,1))}
-.title{left:69.1%;top:35.2%;z-index:12;color:var(--tc)}
+.title{left:69.1%;top:29%;z-index:12;color:var(--tc)}
 .title h1,.slot h1{margin:0;font-weight:200;font-size:calc(var(--u)*112);line-height:.82;letter-spacing:.02em}
 .title p,.slot p{width:calc(var(--u)*390);margin:calc(var(--u)*28) 0 0;font-size:max(12px,calc(var(--u)*16.5));line-height:1.6}
 .slot{position:absolute;visibility:hidden;pointer-events:none}
-.sH{left:69.1%;top:35.2%}.sL{left:50%;top:10.6%;transform:translateX(-50%)}
+.title h1.lg,.slot h1.lg{width:calc(var(--u)*300);aspect-ratio:2250/1143;background:currentColor;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat}
+.sH,.sL,.title{width:max-content}
+
+.sH{left:69.1%;top:29%}.sL{left:50%;top:10.6%;transform:translateX(-50%)}
 .dl{display:inline-flex;align-items:center;gap:calc(var(--u)*16);font-weight:500;font-size:max(11px,calc(var(--u)*15));letter-spacing:.32em;white-space:nowrap}
 .dl svg{width:calc(var(--u)*34)}
 .hdisc{left:69.1%;top:62.4%;z-index:12}
@@ -97,6 +100,7 @@ body{overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit;
  .note{display:none}
  .title,.sH,.sL{left:50%;top:12.2%;transform:translateX(-50%);text-align:center}
  .title h1,.slot h1{font-size:calc(var(--u)*76)}
+ .title h1.lg,.slot h1.lg{width:calc(var(--u)*200);margin:0 auto}
  .title p,.slot p{width:calc(var(--u)*320);font-size:max(12px,calc(var(--u)*13.5));margin:calc(var(--u)*16) auto 0}
  .hdisc{left:50%;top:30.6%;transform:translateX(-50%)}
  .award{left:4.6%;top:auto;bottom:10.4%;width:44%;height:auto;padding:calc(var(--u)*14) calc(var(--u)*10) calc(var(--u)*12)}
@@ -123,9 +127,9 @@ body{overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit;
   <div class="shot"><div class="ph" style="background-image:url(img/linho.webp)"></div></div>
   <div class="shot"><div class="ph" style="background-image:url(img/vela-final.jpg);background-size:290% auto;background-position:50% 62%"></div></div>
  </div>
- <div class="slot sH" id="sH" aria-hidden="true"><h1>LIVENA</h1><p>Mais que uma vela. A Livena cria aromas artesanais que transformam a casa em atmosfera, porque o bem-estar começa no ar que se respira.</p></div>
- <div class="slot sL" id="sL" aria-hidden="true"><h1>LIVENA</h1><p>Mais que uma vela. A Livena cria aromas artesanais que transformam a casa em atmosfera, porque o bem-estar começa no ar que se respira.</p></div>
- <div class="fg title" id="title"><h1>LIVENA</h1><p>Mais que uma vela. A Livena cria aromas artesanais que transformam a casa em atmosfera, porque o bem-estar começa no ar que se respira.</p></div>
+ <div class="slot sH" id="sH" aria-hidden="true"><h1 class="lg" aria-label="Livena"></h1><p>Mais que uma vela. A Livena cria aromas artesanais que transformam a casa em atmosfera, porque o bem-estar começa no ar que se respira.</p></div>
+ <div class="slot sL" id="sL" aria-hidden="true"><h1 class="lg" aria-label="Livena"></h1><p>Mais que uma vela. A Livena cria aromas artesanais que transformam a casa em atmosfera, porque o bem-estar começa no ar que se respira.</p></div>
+ <div class="fg title" id="title"><h1 class="lg" aria-label="Livena"></h1><p>Mais que uma vela. A Livena cria aromas artesanais que transformam a casa em atmosfera, porque o bem-estar começa no ar que se respira.</p></div>
  <a class="fg hdisc dl" id="hdisc" href="#" data-go="velas">DESCUBRA <svg viewBox="0 0 34 10" fill="none" stroke="currentColor"><path d="M0 5h33M28 1l5 4-5 4"/></svg></a>
  <div class="fg explore" id="explore">EXPLORE MAIS<i></i></div>
 
@@ -275,6 +279,7 @@ function measure(){
  const tw=portrait?W*.5:W*.183,th=portrait?H*.32:H*.36;
  tile={t:H*.6-th/2,b:H-(H*.6+th/2),l:(W-tw)/2,r:(W-tw)/2};
  const a=$('sL').getBoundingClientRect(),b=$('sH').getBoundingClientRect();loaderOff={x:a.left-b.left,y:a.top-b.top};
+ const hd=$('hdisc');hd.style.top=($('title').offsetTop+$('title').offsetHeight+(portrait?18:36)*u)+'px';
  FG.forEach(el=>{M[el.id]={top:el.offsetTop,h:el.offsetHeight,left:el.offsetLeft,w:el.offsetWidth}});
  P=H*.91;
  const pt=$('ptitle');pt.style.fontSize='';
