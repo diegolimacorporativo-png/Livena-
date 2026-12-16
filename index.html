@@ -359,7 +359,7 @@ html.v-go .v-rv{opacity:1;transform:none}
 <!--/STORY-->
 <!--AROMAS-->
 <style>
-#aromas{position:relative;z-index:2;background:var(--cream);padding:clamp(56px,9vw,120px) clamp(16px,4vw,48px) clamp(56px,8vw,100px)}
+#aromas{position:relative;z-index:2;background:var(--cream);transition:background-color .6s ease;padding:clamp(56px,9vw,120px) clamp(16px,4vw,48px) clamp(56px,8vw,100px)}
 .aw{max-width:1240px;margin:0 auto}
 .ah{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
 .ah h2{margin:0;font-family:Lora,serif;font-weight:400;font-size:clamp(34px,4.6vw,56px);line-height:1.05}
@@ -434,11 +434,11 @@ const grow_e=bez(.88,.08,.48,.84);
 
 /* ---- aromas (v2) ---- */
 const AR=[
- {n:'Âmbar & Sálvia',c:'#B88C70',notes:'âmbar, sálvia, baunilha suave',m:'Para o fim do dia, com a luz baixa e a casa em silêncio.'},
- {n:'Folha de Figo',c:'#5D7838',notes:'figo verde, folhas amassadas, cedro',m:'Para a casa que acorda devagar, com a janela aberta.'},
- {n:'Linho Branco',c:'#DCD2BF',notes:'algodão, almíscar branco, lírio',m:'Para lençóis limpos e um quarto arrumado.'},
- {n:'Lavanda do Campo',c:'#9A93AE',notes:'lavanda, bergamota, camomila',m:'Para os minutos antes de dormir.'},
- {n:'Chá Branco & Cedro',c:'#5E927A',notes:'chá branco, cedro, flor de laranjeira',m:'Para receber alguém em casa.'}];
+ {n:'Âmbar & Sálvia',c:'#AEBB98',t:'#E6EAD9',img:'img/vela-ambar-salvia.webp',notes:'âmbar, sálvia, baunilha suave',m:'Para o fim do dia, com a luz baixa e a casa em silêncio.'},
+ {n:'Folha de Figo',c:'#E9DFCF',t:'#F3E6DC',img:'img/vela-figo.webp',notes:'figo verde, folhas amassadas, cedro',m:'Para a casa que acorda devagar, com a janela aberta.'},
+ {n:'Linho Branco',c:'#DCD2BF',t:'#F1ECE2',img:'img/pote-livena.webp',notes:'algodão, almíscar branco, lírio',m:'Para lençóis limpos e um quarto arrumado.'},
+ {n:'Lavanda do Campo',c:'#9C8AA8',t:'#ECE3EF',img:'img/vela-lavanda.webp',notes:'lavanda, bergamota, camomila',m:'Para os minutos antes de dormir.'},
+ {n:'Chá Branco & Cedro',c:'#C6CFB7',t:'#E5EADF',img:'img/vela-cha-cedro.webp',notes:'chá branco, cedro, flor de laranjeira',m:'Para receber alguém em casa.'}];
 const FMT={vela:{f:'Vela de cera vegetal · pavio de algodão',img:'img/r-loop3.jpg',alt:'Vela Livena acesa em pote de cerâmica verde',pos:'50% 50%',tag:'VELA'},
  spray:{f:'Home spray · para o ar e os tecidos',img:'img/spray.webp',alt:'Frasco de home spray Livena sobre bandeja de madeira',pos:'50% 50%',tag:'SPRAY'}};
 let fmt='vela',sel=0;
@@ -448,7 +448,8 @@ function renderA(){
  const a=AR[sel],F=FMT[fmt];
  $('vsw').style.background=a.c;$('vname').textContent=a.n;$('vfmt').textContent=F.f;
  $('mood').innerHTML='';const b=document.createElement('b');b.textContent=a.n+': ';$('mood').append(b,a.m+(fmt==='vela'?' Também em home spray.':' Também em vela.'));
- const im=$('vimg');if(!im.src.endsWith(F.img)){im.src=F.img;im.alt=F.alt;im.style.objectPosition=F.pos}
+ const src=fmt==='vela'?a.img:F.img,im=$('vimg');if(!im.src.endsWith(src)){im.src=src;im.alt=fmt==='vela'?'Vela Livena '+a.n+' acesa':F.alt;im.style.objectPosition=fmt==='vela'?'50% 55%':F.pos}
+ $('aromas').style.background=a.t;
  $('tb-vela').setAttribute('aria-selected',fmt==='vela');$('tb-spray').setAttribute('aria-selected',fmt==='spray');
 }
 if(V2){
@@ -638,11 +639,11 @@ const eIO=x=>x<.5?4*x*x*x:1-((-2*x+2)**3)/2;
 const leaf='<path d="M60 150C60 110 70 70 100 40" stroke="#344039" stroke-width="2" fill="none"/><path d="M78 92c-14-2-22-12-22-24 14 2 22 11 22 24zM86 74c10-10 22-12 30-6-8 9-19 11-30 6zM70 118c-14 0-24-8-26-20 14 0 23 8 26 20zM82 106c11-8 23-8 30 0-9 7-20 8-30 0z" fill="#344039" opacity=".55"/>';
 const jar=c=>`<svg viewBox="0 0 160 160" aria-hidden="true"><rect x="38" y="52" width="84" height="92" rx="14" fill="${c}"/><rect x="38" y="52" width="84" height="12" rx="6" fill="#000" opacity=".08"/><path d="M80 52v-10" stroke="#5a4636" stroke-width="2.4"/><path d="M80 18c6 8 7 14 0 22-7-8-6-14 0-22z" fill="#f2b35a"/><rect x="52" y="84" width="56" height="40" rx="3" fill="#F4EFE5" opacity=".92"/><path d="M66 100c6-6 14-8 22-6M70 98c-2-4 0-7 4-8" stroke="#5E927A" stroke-width="1.6" fill="none"/><path d="M62 112h36" stroke="#5E927A" stroke-width="1.2"/></svg>`;
 const C=[
- {k:'VERDE',n:'Folha de Figo',s:'figo verde, folhas, cedro',bg:'#dfe6cf',c:'#8fa46d',x:46,y:392,d:.08},
- {k:'ALGODÃO',n:'Linho Branco',s:'algodão, almíscar, lírio',bg:'#efe8da',c:'#d9cdb6',x:300,y:470,d:.16},
- {k:'FLORAL',n:'Lavanda do Campo',s:'lavanda, bergamota, camomila',bg:'#e5e1ec',c:'#9a93ae',x:898,y:454,d:.16},
- {k:'AMADEIRADO',n:'Chá Branco & Cedro',s:'chá branco, cedro, laranjeira',bg:'#dce8e1',c:'#5E927A',x:1150,y:384,d:.08}];
-$('cards').innerHTML=C.map(a=>`<article class="v-card v-bz" style="left:calc(var(--n)*${a.x});top:calc(var(--n)*${a.y});--d:${a.d}s"><h4>${a.k}</h4><svg class="v-hz" viewBox="0 0 24 24" fill="none" stroke="#5E625A" stroke-width="1.5"><path d="M12 20s-7.5-4.6-7.5-10a4.2 4.2 0 0 1 7.5-2.6A4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><div class="v-tile" style="background:${a.bg} url(img/pote-livena.webp) center 40%/cover no-repeat"></div><h5>${a.n}</h5><p>${a.s}</p><div class="v-bt"><a href="#aromas" data-go="velas">Comprar</a><a href="#aromas" data-go="velas">Ver aroma</a></div></article>`).join('');
+ {k:'VERDE',n:'Folha de Figo',s:'figo verde, folhas, cedro',bg:'#F3E6DC',img:'img/vela-figo.webp',x:46,y:392,d:.08},
+ {k:'ALGODÃO',n:'Linho Branco',s:'algodão, almíscar, lírio',bg:'#F1ECE2',img:'img/pote-livena.webp',x:300,y:470,d:.16},
+ {k:'FLORAL',n:'Lavanda do Campo',s:'lavanda, bergamota, camomila',bg:'#ECE3EF',img:'img/vela-lavanda.webp',x:898,y:454,d:.16},
+ {k:'AMADEIRADO',n:'Chá Branco & Cedro',s:'chá branco, cedro, laranjeira',bg:'#E5EADF',img:'img/vela-cha-cedro.webp',x:1150,y:384,d:.08}];
+$('cards').innerHTML=C.map(a=>`<article class="v-card v-bz" style="left:calc(var(--n)*${a.x});top:calc(var(--n)*${a.y});--d:${a.d}s;background:${a.bg}e6"><h4>${a.k}</h4><svg class="v-hz" viewBox="0 0 24 24" fill="none" stroke="#5E625A" stroke-width="1.5"><path d="M12 20s-7.5-4.6-7.5-10a4.2 4.2 0 0 1 7.5-2.6A4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><div class="v-tile" style="background:${a.bg} url(${a.img}) 50% 55%/cover no-repeat"></div><h5>${a.n}</h5><p>${a.s}</p><div class="v-bt"><a href="#aromas" data-go="velas">Comprar</a><a href="#aromas" data-go="velas">Ver aroma</a></div></article>`).join('');
 
 /* entrance */
 const rvs=[...document.querySelectorAll('#f1 .v-rv')];
