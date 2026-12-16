@@ -435,8 +435,8 @@ const grow_e=bez(.88,.08,.48,.84);
 /* ---- aromas (v2) ---- */
 const AR=[
  {n:'Âmbar & Sálvia',c:'#AEBB98',t:'#E6EAD9',img:'img/vela-ambar-salvia.webp',notes:'âmbar, sálvia, baunilha suave',m:'Para o fim do dia, com a luz baixa e a casa em silêncio.'},
- {n:'Folha de Figo',c:'#E9DFCF',t:'#F3E6DC',img:'img/vela-figo.webp',notes:'figo verde, folhas amassadas, cedro',m:'Para a casa que acorda devagar, com a janela aberta.'},
- {n:'Linho Branco',c:'#DCD2BF',t:'#F1ECE2',img:'img/vela-figo.webp',notes:'algodão, almíscar branco, lírio',m:'Para lençóis limpos e um quarto arrumado.'},
+ {n:'Flor de Figo',c:'#8E4A57',t:'#F2E2E3',img:'img/vela-flor-de-figo.webp',notes:'figo maduro, folha de figueira, cedro',m:'Para a casa que acorda devagar, com a janela aberta.'},
+ {n:'Linho Branco',c:'#E9DFCF',t:'#F3ECE1',img:'img/vela-figo.webp',notes:'algodão, almíscar branco, lírio',m:'Para lençóis limpos e um quarto arrumado.'},
  {n:'Lavanda do Campo',c:'#9C8AA8',t:'#ECE3EF',img:'img/vela-lavanda.webp',notes:'lavanda, bergamota, camomila',m:'Para os minutos antes de dormir.'},
  {n:'Chá Branco & Cedro',c:'#C6CFB7',t:'#E5EADF',img:'img/vela-cha-cedro.webp',notes:'chá branco, cedro, flor de laranjeira',m:'Para receber alguém em casa.'}];
 const FMT={vela:{f:'Vela de cera vegetal · pavio de algodão',img:'img/r-loop3.jpg',alt:'Vela Livena acesa em pote de cerâmica verde',pos:'50% 50%',tag:'VELA'},
@@ -639,8 +639,8 @@ const eIO=x=>x<.5?4*x*x*x:1-((-2*x+2)**3)/2;
 const leaf='<path d="M60 150C60 110 70 70 100 40" stroke="#344039" stroke-width="2" fill="none"/><path d="M78 92c-14-2-22-12-22-24 14 2 22 11 22 24zM86 74c10-10 22-12 30-6-8 9-19 11-30 6zM70 118c-14 0-24-8-26-20 14 0 23 8 26 20zM82 106c11-8 23-8 30 0-9 7-20 8-30 0z" fill="#344039" opacity=".55"/>';
 const jar=c=>`<svg viewBox="0 0 160 160" aria-hidden="true"><rect x="38" y="52" width="84" height="92" rx="14" fill="${c}"/><rect x="38" y="52" width="84" height="12" rx="6" fill="#000" opacity=".08"/><path d="M80 52v-10" stroke="#5a4636" stroke-width="2.4"/><path d="M80 18c6 8 7 14 0 22-7-8-6-14 0-22z" fill="#f2b35a"/><rect x="52" y="84" width="56" height="40" rx="3" fill="#F4EFE5" opacity=".92"/><path d="M66 100c6-6 14-8 22-6M70 98c-2-4 0-7 4-8" stroke="#5E927A" stroke-width="1.6" fill="none"/><path d="M62 112h36" stroke="#5E927A" stroke-width="1.2"/></svg>`;
 const C=[
- {k:'VERDE',n:'Folha de Figo',s:'figo verde, folhas, cedro',bg:'#F3E6DC',img:'img/vela-figo.webp',x:46,y:392,d:.08},
- {k:'ALGODÃO',n:'Linho Branco',s:'algodão, almíscar, lírio',bg:'#F1ECE2',img:'img/vela-figo.webp',pos:'78% 50%',size:'135%',x:300,y:470,d:.16},
+ {k:'FRUTADO',n:'Flor de Figo',s:'figo maduro, folhas, cedro',bg:'#F2E2E3',img:'img/vela-flor-de-figo.webp',x:46,y:392,d:.08},
+ {k:'ALGODÃO',n:'Linho Branco',s:'algodão, almíscar, lírio',bg:'#F1ECE2',img:'img/vela-figo.webp',x:300,y:470,d:.16},
  {k:'FLORAL',n:'Lavanda do Campo',s:'lavanda, bergamota, camomila',bg:'#ECE3EF',img:'img/vela-lavanda.webp',x:898,y:454,d:.16},
  {k:'AMADEIRADO',n:'Chá Branco & Cedro',s:'chá branco, cedro, laranjeira',bg:'#E5EADF',img:'img/vela-cha-cedro.webp',x:1150,y:384,d:.08}];
 $('cards').innerHTML=C.map(a=>`<article class="v-card v-bz" style="left:calc(var(--n)*${a.x});top:calc(var(--n)*${a.y});--d:${a.d}s;background:${a.bg}e6"><h4>${a.k}</h4><svg class="v-hz" viewBox="0 0 24 24" fill="none" stroke="#5E625A" stroke-width="1.5"><path d="M12 20s-7.5-4.6-7.5-10a4.2 4.2 0 0 1 7.5-2.6A4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><div class="v-tile" style="background:${a.bg} url(${a.img}) ${a.pos||'50% 55%'}/${a.size||'cover'} no-repeat"></div><h5>${a.n}</h5><p>${a.s}</p><div class="v-bt"><a href="#aromas" data-go="velas">Comprar</a><a href="#aromas" data-go="velas">Ver aroma</a></div></article>`).join('');
