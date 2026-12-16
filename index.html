@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livena — Aromas para o lar</title>
+<meta name="claude:search" content="Site de marca da Livena, casa artesanal de velas e home sprays. Abre com uma vela que se forma no vídeo e cresce até um herói escuro em tela cheia; ao rolar, um painel creme sobe e vira uma grade editorial de fotos. Paleta verde sálvia, creme linho e argila, tipografia Lora e Source Sans. Landing page com rolagem animada e catálogo de aromas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Source+Sans+3:wght@200;300;400;500;600&display=block" rel="stylesheet">
+<link rel="preload" as="image" href="img/vela-final.jpg">
+<style>
+:root{color-scheme:light;--u:min(100vw/1440,100vh/900);--cream:#F4EFE5;--ink:#344039;--sage:#5E927A;--leaf:#5D7838;--clay:#B88C70;--stage:#141815;--sageL:#a9cdb9;--navc:rgb(52,64,57);--tc:rgb(52,64,57);--ct:0px;--cr:0px;--cb:0px;--cl:0px;--cr0:4px}
+@media (max-aspect-ratio:1/1){:root{--u:min(100vw/390,100vh/844)}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--cream);color:var(--ink);font-family:'Source Sans 3',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+.serif{font-family:Lora,Georgia,serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="spacer"></div>
+
+<style>
+#stage{position:fixed;inset:0;overflow:hidden;background:var(--cream);z-index:1;will-change:transform}
+.glow{position:absolute;width:calc(var(--u)*620);aspect-ratio:1;left:50%;top:60%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(198,146,96,.55),rgba(184,140,112,.22) 45%,transparent 100%);filter:blur(calc(var(--u)*18))}
+.cap{position:absolute;left:0;right:0;top:80.6%;text-align:center;font-weight:300;font-size:max(11px,calc(var(--u)*13));color:rgba(52,64,57,.6);letter-spacing:.01em;margin:0}
+.vid{position:absolute;inset:0;background:var(--stage);clip-path:inset(var(--ct) var(--cr) var(--cb) var(--cl) round var(--cr0))}
+.vid .po,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.po{background:url(img/poster.jpg) center/cover no-repeat}
+.dim{position:absolute;inset:0;background:#0b0e0c;opacity:0;pointer-events:none}
+.vid video{transform:translateZ(0)}
+.vid::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,16,14,.42),transparent 30%,transparent 62%,rgba(12,16,14,.42));opacity:var(--sh,0);pointer-events:none}
+@media (max-aspect-ratio:1/1){
+ .vid .po,.vid video{inset:auto;left:50%;top:41%;width:min(260vw,150vh);height:auto;aspect-ratio:1276/720;transform:translate(-50%,-50%);-webkit-mask:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent)}
+ .glow{width:calc(var(--u)*420)}.cap{top:77%}
+}
+</style>
+<div id="stage" class="pre">
+ <div class="glow" id="glow"></div>
+ <p class="cap" id="cap">O lar também sente.</p>
+ <div class="vid" id="vid"><div class="po" id="po"></div><video id="video" muted playsinline preload="auto" disableremoteplayback src="img/hero.mp4"></video><div class="dim" id="dim"></div></div>
+
+<style>
+.nav{position:absolute;top:0;left:0;right:0;height:calc(var(--u)*72);z-index:20;color:var(--navc)}
+.logo{position:absolute;left:calc(var(--u)*32);top:calc(var(--u)*13);height:calc(var(--u)*44);aspect-ratio:2250/1143;display:block}
+.logo img{position:absolute;inset:0;width:100%;height:100%}
+.links{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--u)*28);display:flex;gap:calc(var(--u)*40);font-weight:500;font-size:max(11px,calc(var(--u)*13.5));letter-spacing:.06em;white-space:nowrap}
+.links a{padding:4px 0}
+.menu{position:absolute;right:calc(var(--u)*30);top:calc(var(--u)*27);width:max(24px,calc(var(--u)*46));height:max(24px,calc(var(--u)*16));background:none;border:0;padding:0;cursor:pointer}
+.menu::before,.menu::after{content:'';position:absolute;left:0;right:0;height:1.5px;background:currentColor;top:calc(50% - var(--u)*8)}
+.menu::after{top:calc(50% + var(--u)*8 - 1.5px)}
+.hair{position:absolute;left:calc(var(--u)*32);right:calc(var(--u)*30);top:calc(var(--u)*71);height:1px;background:currentColor;opacity:.55}
+@media (max-aspect-ratio:1/1){
+ .nav{height:calc(var(--u)*60)}.links{display:none}
+ .logo{left:calc(var(--u)*20);top:calc(var(--u)*12);height:max(26px,calc(var(--u)*34))}
+ .menu{right:calc(var(--u)*20);top:calc(var(--u)*20);width:max(24px,calc(var(--u)*30))}
+ .hair{left:calc(var(--u)*20);right:calc(var(--u)*20);top:calc(var(--u)*58)}
+}
+</style>
+ <nav class="nav" aria-label="Principal">
+  <a class="logo" href="#" aria-label="Livena, início"><img id="lg1" src="img/logo.png" alt=""><img id="lg2" src="img/logo-creme.png" alt="" style="opacity:0"></a>
+  <div class="links"><a href="#" data-go="top">NOSSA HISTÓRIA</a><a href="#" data-go="velas">VELAS</a><a href="#" data-go="spray">HOME SPRAY</a></div>
+  <button class="menu" aria-label="Abrir menu"></button>
+  <div class="hair"></div>
+ </nav>
+
+<style>
+.fg{position:absolute;color:#fff;will-change:translate,opacity}
+.pre .note,.pre .award,.pre .pcard,.pre .hdisc{opacity:0}
+.note{left:2.2%;top:12.9%;z-index:11}
+.note .r{display:flex;align-items:center;font-weight:500;font-size:max(11px,calc(var(--u)*13.5))}
+.pill{margin-left:calc(var(--u)*10);font-size:max(11px,calc(var(--u)*12));letter-spacing:.08em;padding:calc(var(--u)*3) calc(var(--u)*12);border:1px solid var(--sageL);border-radius:99px}
+.note p{margin:calc(var(--u)*10) 0 0;font-size:max(11px,calc(var(--u)*13));line-height:1.45;opacity:.8}
+.award{left:2.3%;top:28.6%;width:22%;height:24.6%;z-index:11;border:1px solid rgba(169,205,185,.7);border-radius:calc(var(--u)*16);text-align:center;padding-top:calc(var(--u)*20)}
+.award .row{display:flex;justify-content:center;align-items:center;gap:calc(var(--u)*10)}
+.award svg.l{width:calc(var(--u)*46);height:calc(var(--u)*62)}
+.award .since{font-size:max(11px,calc(var(--u)*9.5));letter-spacing:.2em;color:var(--sageL);font-weight:500}
+.award .yr{font-family:Lora,serif;font-size:calc(var(--u)*36);line-height:1}
+.award h3{margin:calc(var(--u)*14) 0 calc(var(--u)*6);font-weight:300;font-size:calc(var(--u)*22)}
+.award p{margin:0;font-size:max(11px,calc(var(--u)*12.5));line-height:1.45;opacity:.8}
+.award svg.ar{width:calc(var(--u)*36);margin-top:calc(var(--u)*12)}
+.pcard{left:2.3%;top:55.6%;width:22%;height:31.8%;z-index:11;border-radius:calc(var(--u)*14);overflow:hidden;background:#2a2e2a}
+.shot{position:absolute;inset:0;overflow:hidden;visibility:hidden}.shot.on{visibility:visible}
+.ph{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(var(--k,1))}
+.title{left:69.1%;top:35.2%;z-index:12;color:var(--tc)}
+.title h1,.slot h1{margin:0;font-weight:200;font-size:calc(var(--u)*112);line-height:.82;letter-spacing:.02em}
+.title p,.slot p{width:calc(var(--u)*390);margin:calc(var(--u)*28) 0 0;font-size:max(12px,calc(var(--u)*16.5));line-height:1.6}
+.slot{position:absolute;visibility:hidden;pointer-events:none}
+.sH{left:69.1%;top:35.2%}.sL{left:50%;top:10.6%;transform:translateX(-50%)}
+.dl{display:inline-flex;align-items:center;gap:calc(var(--u)*16);font-weight:500;font-size:max(11px,calc(var(--u)*15));letter-spacing:.32em;white-space:nowrap}
+.dl svg{width:calc(var(--u)*34)}
+.hdisc{left:69.1%;top:62.4%;z-index:12}
+.explore{left:0;right:0;top:94.3%;z-index:12;text-align:center;color:var(--navc);font-weight:500;font-size:max(11px,calc(var(--u)*13));letter-spacing:.24em;transform:translateY(-50%)}
+.explore i{display:block;width:1px;height:calc(var(--u)*40);margin:calc(var(--u)*10) auto 0;background:currentColor;opacity:.7}
+@media (max-aspect-ratio:1/1){
+ .note{display:none}
+ .title,.sH,.sL{left:50%;top:12.2%;transform:translateX(-50%);text-align:center}
+ .title h1,.slot h1{font-size:calc(var(--u)*76)}
+ .title p,.slot p{width:calc(var(--u)*320);font-size:max(12px,calc(var(--u)*13.5));margin:calc(var(--u)*16) auto 0}
+ .hdisc{left:50%;top:30.6%;transform:translateX(-50%)}
+ .award{left:4.6%;top:auto;bottom:10.4%;width:44%;height:auto;padding:calc(var(--u)*14) calc(var(--u)*10) calc(var(--u)*12)}
+ .award svg.l{width:calc(var(--u)*26);height:calc(var(--u)*36)}
+ .award .yr{font-size:calc(var(--u)*26)}.award h3{font-size:calc(var(--u)*16);margin-top:calc(var(--u)*8)}
+ .award p{font-size:11px}.award svg.ar{display:none}
+ .pcard{left:auto;right:4.6%;top:auto;bottom:10.4%;width:44%;height:calc(var(--u)*168)}
+ .explore{top:93.2%}.explore i{height:calc(var(--u)*24)}
+}
+</style>
+ <div class="fg note" id="note"><div class="r">Descubra o universo Livena <span class="pill">EST. 2026</span></div><p>Velas e home sprays artesanais<br>para quem cria espaço para sentir.</p></div>
+ <div class="fg award" id="award">
+  <div class="row">
+   <svg class="l" viewBox="0 0 46 62" fill="none" stroke="#F4EFE5" stroke-width="1.3"><path d="M30 60C16 50 10 32 18 5"/><g id="lf"><path d="M27 54c-6 0-10-3-11-7 5 0 9 2 11 7z"/><path d="M27 54c1-6 5-9 9-9 0 5-3 8-9 9z"/><path d="M20 44c-6-1-9-5-9-9 5 1 8 4 9 9z"/><path d="M20 44c2-6 6-8 10-8-1 5-4 7-10 8z"/><path d="M16 34c-5-2-8-6-7-10 5 2 7 5 7 10z"/><path d="M16 34c3-5 7-7 11-6-2 4-5 6-11 6z"/><path d="M15 24c-4-3-6-7-5-11 4 3 6 6 5 11z"/><path d="M15 24c3-5 7-6 10-5-2 4-5 5-10 5z"/><path d="M17 13c-3-3-4-7-2-10 3 3 4 6 2 10z"/><path d="M17 13c2-4 5-6 8-6-1 4-4 6-8 6z"/></g></svg>
+   <div><div class="since">DESDE</div><div class="yr">2026</div></div>
+   <svg class="l" viewBox="0 0 46 62" fill="none" stroke="#F4EFE5" stroke-width="1.3" style="transform:scaleX(-1)"><path d="M30 60C16 50 10 32 18 5"/><use href="#lf"/></svg>
+  </div>
+  <h3>A arte de perfumar a casa</h3>
+  <p>Artesanal por escolha. Sensorial por natureza.<br>Discreto por carácter.</p>
+  <svg class="ar" viewBox="0 0 36 10" fill="none" stroke="currentColor"><path d="M0 5h35M30 1l5 4-5 4"/></svg>
+ </div>
+ <div class="fg pcard" id="pcard">
+  <div class="shot on"><div class="ph" style="background-image:url(img/leitura.webp)"></div></div>
+  <div class="shot"><div class="ph" style="background-image:url(img/linho.webp)"></div></div>
+  <div class="shot"><div class="ph" style="background-image:url(img/vela-final.jpg);background-size:290% auto;background-position:50% 62%"></div></div>
+ </div>
+ <div class="slot sH" id="sH" aria-hidden="true"><h1>LIVENA</h1><p>Mais que uma vela. A Livena cria aromas artesanais que transformam a casa em atmosfera, porque o bem-estar começa no ar que se respira.</p></div>
+ <div class="slot sL" id="sL" aria-hidden="true"><h1>LIVENA</h1><p>Mais que uma vela. A Livena cria aromas artesanais que transformam a casa em atmosfera, porque o bem-estar começa no ar que se respira.</p></div>
+ <div class="fg title" id="title"><h1>LIVENA</h1><p>Mais que uma vela. A Livena cria aromas artesanais que transformam a casa em atmosfera, porque o bem-estar começa no ar que se respira.</p></div>
+ <a class="fg hdisc dl" id="hdisc" href="#" data-go="velas">DESCUBRA <svg viewBox="0 0 34 10" fill="none" stroke="currentColor"><path d="M0 5h33M28 1l5 4-5 4"/></svg></a>
+ <div class="fg explore" id="explore">EXPLORE MAIS<i></i></div>
+
+<style>
+.panel{position:absolute;left:0;top:0;width:100%;height:91vh;background:var(--cream);border-radius:calc(var(--u)*28) calc(var(--u)*28) 0 0;z-index:30;transform:translateY(100vh);will-change:transform}
+.panel>*{position:absolute;left:0;top:0}
+.ptitle{margin:0;transform-origin:0 0;font-weight:200;font-size:calc(var(--u)*104);line-height:.82;white-space:nowrap;color:var(--ink)}
+.ptitle b{font-weight:600}
+.pcopy{width:calc(var(--u)*430);margin:0;font-size:max(12px,calc(var(--u)*14.5));line-height:1.55;color:rgba(52,64,57,.85)}
+.pcopy.c{text-align:center}
+.pdisc{color:var(--ink);font-size:max(11px,calc(var(--u)*14))}
+.tile{border-radius:calc(var(--u)*14);overflow:hidden;box-shadow:0 calc(var(--u)*10) calc(var(--u)*30) rgba(36,44,39,.18);background:#d9d2c4}
+#tileL{background:#0d0d0c url(img/vela-final.jpg) no-repeat;z-index:2;will-change:transform}
+#tileL .ic{opacity:var(--io,1)}
+.ic{position:absolute;top:calc(var(--u)*12);right:calc(var(--u)*12);width:max(22px,calc(var(--u)*26));height:max(22px,calc(var(--u)*26));border:1px solid #fff;border-radius:50%;display:grid;place-items:center;color:#fff}
+.ic svg{width:45%}
+.tcard{background:var(--ink);color:var(--cream);border-radius:calc(var(--u)*14);padding:calc(var(--u)*30);overflow:hidden}
+.tcard .plus{position:absolute;top:calc(var(--u)*14);right:calc(var(--u)*14);width:max(22px,calc(var(--u)*26));height:max(22px,calc(var(--u)*26));border:1px solid rgba(244,239,229,.6);border-radius:50%;display:grid;place-items:center}
+.tcard h3{margin:0;font-family:Lora,serif;font-weight:400;font-size:calc(var(--u)*33);line-height:1.18;padding-right:calc(var(--u)*30)}
+.tcard p{margin:calc(var(--u)*16) 0 0;font-size:max(11px,calc(var(--u)*13.5));line-height:1.55;opacity:.85;max-width:calc(var(--u)*330)}
+.tcard .lm{position:absolute;right:calc(var(--u)*30);bottom:calc(var(--u)*26);font-size:max(11px,calc(var(--u)*13));border-bottom:1px solid currentColor;padding-bottom:2px}
+@media (max-aspect-ratio:1/1){
+ .ptitle{font-size:calc(var(--u)*56)}
+ .pcopy{width:calc(var(--u)*300);font-size:max(12px,calc(var(--u)*13))}
+ .tcard{padding:calc(var(--u)*14)}.tcard h3{font-size:calc(var(--u)*19)}.tcard p{display:none}
+ .tcard .lm{right:calc(var(--u)*14);bottom:calc(var(--u)*12)}
+}
+</style>
+ <section class="panel" id="panel" aria-label="O ritual">
+  <h2 class="ptitle" id="ptitle">NOSSO <b>RITUAL</b></h2>
+  <p class="pcopy c" id="pcC">Um gesto simples transforma pausa em presença. A Livena cria velas e home sprays que marcam o começo e o fim de cada momento em casa.</p>
+  <p class="pcopy" id="pcL" style="opacity:0">Um gesto simples transforma pausa em presença. A Livena cria velas e home sprays que marcam o começo e o fim de cada momento em casa.</p>
+  <a class="dl pdisc" id="pdisc" href="#" data-go="velas">DESCUBRA <svg viewBox="0 0 34 10" fill="none" stroke="currentColor"><path d="M0 5h33M28 1l5 4-5 4"/></svg></a>
+  <div class="tcard" id="tcard"><span class="plus"><svg width="10" height="10" viewBox="0 0 10 10" stroke="currentColor"><path d="M5 0v10M0 5h10"/></svg></span><h3>O que é uma casa<br>que também sente?</h3><p>É o aroma como camada invisível de decoração: o clima que se acende com uma vela e se renova num borrifo.</p><a class="lm" href="#" data-go="velas">Saiba mais →</a></div>
+  <div class="tile" id="tileL" style="opacity:0"><span class="ic"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor"><path d="M2 8l6-6M3 2h5v5"/></svg></span></div>
+  <div class="tile" id="tileR"><div class="ph" style="background-image:url(img/unboxing.webp)"></div><span class="ic"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor"><path d="M1 5h8M6 2l3 3-3 3"/></svg></span></div>
+ </section>
+</div>
+
+<!--AROMAS-->
+<style>
+#aromas{position:relative;z-index:2;background:var(--cream);padding:clamp(56px,9vw,120px) clamp(16px,4vw,48px) clamp(56px,8vw,100px)}
+.aw{max-width:1240px;margin:0 auto}
+.ah{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.ah h2{margin:0;font-family:Lora,serif;font-weight:400;font-size:clamp(34px,4.6vw,56px);line-height:1.05}
+.ah p{margin:0;font-size:17px;line-height:1.6;max-width:52ch;color:rgba(52,64,57,.85)}
+.tabs{display:inline-flex;margin-top:36px;padding:4px;border-radius:99px;background:#e8e0d1}
+.tabs button{min-height:44px;padding:0 24px;border:0;border-radius:99px;background:none;font-weight:500;font-size:15px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--cream)}
+.tabs button:focus-visible,.ar:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.ag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;margin-top:32px;align-items:start}
+.vis{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#d9d2c4}
+.vis img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .4s}
+.vis .cap2{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(244,239,229,.94);border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.sw{flex:none;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(52,64,57,.15)}
+.cap2 b{display:block;font-family:Lora,serif;font-weight:500;font-size:20px}
+.cap2 span{font-size:14px;color:rgba(52,64,57,.75)}
+.list{display:grid;gap:10px}
+.ar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center;text-align:left;width:100%;padding:18px 20px;border:1px solid rgba(52,64,57,.14);border-radius:14px;background:transparent;cursor:pointer;transition:background .25s,border-color .25s}
+.ar:hover{background:rgba(255,255,255,.4)}
+.ar[aria-pressed=true]{background:#fff;border-color:rgba(52,64,57,.3)}
+.ar .sw{grid-row:span 2}
+.ar strong{font-family:Lora,serif;font-weight:500;font-size:21px}
+.ar em{font-style:normal;font-size:15px;color:rgba(52,64,57,.75);grid-column:2}
+.ar small{grid-row:1/3;grid-column:3;font-size:13px;color:var(--sage);font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.mood{margin:18px 2px 0;font-size:16px;line-height:1.55}
+.mood b{font-weight:600;color:var(--leaf)}
+.fine{margin:14px 2px 0;font-size:13px;color:rgba(52,64,57,.6)}
+@media (max-width:760px){.ah,.ag{grid-template-columns:minmax(0,1fr)}.vis{aspect-ratio:4/3.6}.ar small{display:none}.ar{grid-template-columns:auto minmax(0,1fr)}}
+</style>
+<section id="aromas" aria-labelledby="ah2">
+ <div class="aw">
+  <div class="ah"><h2 id="ah2">Cinco aromas.<br>Uma vela, um home spray.</h2><p>Cada aroma da Livena existe nas duas formas: a vela marca o momento, o spray renova o ar entre um momento e outro. A mesma língua olfativa, do fim do dia ao começo da manhã.</p></div>
+  <div class="tabs" role="tablist" aria-label="Formato"><button role="tab" id="tb-vela" aria-selected="true">Velas</button><button role="tab" id="tb-spray" aria-selected="false">Home spray</button></div>
+  <div class="ag">
+   <div class="vis"><img id="vimg" src="img/vela-final.jpg" alt="Vela Livena acesa em pote âmbar" style="object-position:50% 50%"><div class="cap2"><span class="sw" id="vsw"></span><div><b id="vname"></b><span id="vfmt"></span></div></div></div>
+   <div><div class="list" id="list"></div><p class="mood" id="mood"></p><p class="fine">Nomes, notas e formatos são uma proposta inicial do catálogo, para validar com a perfumista.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.kit{position:relative;z-index:2;background:var(--sage);color:#fff}
+.kit .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0}
+.kit img{width:100%;height:100%;min-height:340px;object-fit:cover;display:block}
+.kit div{padding:clamp(32px,6vw,80px)}
+.kit h2{margin:0;font-family:Lora,serif;font-weight:400;font-size:clamp(32px,4vw,48px);line-height:1.08}
+.kit p{font-size:17px;line-height:1.6;max-width:44ch;opacity:.92}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:99px;background:var(--cream);color:var(--ink);font-weight:600;font-size:15px}
+@media (max-width:760px){.kit .in{grid-template-columns:minmax(0,1fr)}}
+footer{position:relative;z-index:2;background:var(--ink);color:var(--cream);padding:56px clamp(16px,4vw,48px) 40px}
+footer .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:28px 64px;align-items:flex-end;justify-content:space-between}
+footer img{height:64px;display:block}
+footer p{margin:12px 0 0;font-family:Lora,serif;font-size:20px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}
+footer nav a{padding:10px 0}
+footer small{flex-basis:100%;font-size:13px;opacity:.6;border-top:1px solid rgba(244,239,229,.15);padding-top:20px}
+</style>
+<section class="kit"><div class="in"><img src="img/presente.webp" alt="Mãos entregando uma caixa de presente com fita verde"><div><h2>Kit ritual</h2><p>A vela e o home spray do mesmo aroma, em caixa de papel com tecido e um cartão que apresenta o perfume. Pensado para oferecer a quem você quer cuidar.</p><a class="btn" href="#" data-go="velas">Escolher o aroma do kit</a></div></div></section>
+<footer><div class="in"><div><img src="img/logo-creme.png" alt="Livena"><p>O lar também sente.</p></div><nav aria-label="Rodapé"><a href="#" data-go="top">Nossa história</a><a href="#" data-go="velas">Velas</a><a href="#" data-go="spray">Home spray</a><a href="#" data-go="velas">Kits</a></nav><small>© 2026 Livena · Aromas artesanais para o lar</small></div></footer>
+<!--/AROMAS-->
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const V2=!!$('aromas');
+const stage=$('stage'),vid=$('vid'),video=$('video'),panel=$('panel');
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t;
+const eOC=x=>1-(1-x)**3,eIO=x=>x<.5?4*x*x*x:1-((-2*x+2)**3)/2;
+const bez=(x1,y1,x2,y2)=>x=>{let lo=0,hi=1,t=x;for(let i=0;i<28;i++){t=(lo+hi)/2;const cx=3*x1*t*(1-t)**2+3*x2*t*t*(1-t)+t**3;if(cx<x)lo=t;else hi=t}return 3*y1*t*(1-t)**2+3*y2*t*t*(1-t)+t**3};
+const grow_e=bez(.88,.08,.48,.84);
+
+/* ---- aromas (v2) ---- */
+const AR=[
+ {n:'Âmbar & Sálvia',c:'#B88C70',notes:'âmbar, sálvia, baunilha suave',m:'Para o fim do dia, com a luz baixa e a casa em silêncio.'},
+ {n:'Folha de Figo',c:'#5D7838',notes:'figo verde, folhas amassadas, cedro',m:'Para a casa que acorda devagar, com a janela aberta.'},
+ {n:'Linho Branco',c:'#DCD2BF',notes:'algodão, almíscar branco, lírio',m:'Para lençóis limpos e um quarto arrumado.'},
+ {n:'Lavanda do Campo',c:'#9A93AE',notes:'lavanda, bergamota, camomila',m:'Para os minutos antes de dormir.'},
+ {n:'Chá Branco & Cedro',c:'#5E927A',notes:'chá branco, cedro, flor de laranjeira',m:'Para receber alguém em casa.'}];
+const FMT={vela:{f:'Vela de cera vegetal · pavio de algodão',img:'img/vela-final.jpg',alt:'Vela Livena acesa em pote âmbar',pos:'50% 50%',tag:'VELA'},
+ spray:{f:'Home spray · para o ar e os tecidos',img:'img/spray.webp',alt:'Frasco de home spray Livena sobre bandeja de madeira',pos:'50% 50%',tag:'SPRAY'}};
+let fmt='vela',sel=0;
+function renderA(){
+ if(!V2)return;
+ $('list').innerHTML=AR.map((a,i)=>`<button class="ar" aria-pressed="${i===sel}" data-i="${i}"><span class="sw" style="background:${a.c}"></span><strong>${a.n}</strong><em>${a.notes}</em><small>${FMT[fmt].tag}</small></button>`).join('');
+ const a=AR[sel],F=FMT[fmt];
+ $('vsw').style.background=a.c;$('vname').textContent=a.n;$('vfmt').textContent=F.f;
+ $('mood').innerHTML='';const b=document.createElement('b');b.textContent=a.n+': ';$('mood').append(b,a.m+(fmt==='vela'?' Também em home spray.':' Também em vela.'));
+ const im=$('vimg');if(!im.src.endsWith(F.img)){im.src=F.img;im.alt=F.alt;im.style.objectPosition=F.pos}
+ $('tb-vela').setAttribute('aria-selected',fmt==='vela');$('tb-spray').setAttribute('aria-selected',fmt==='spray');
+}
+if(V2){
+ $('list').addEventListener('click',e=>{const b=e.target.closest('.ar');if(b){sel=+b.dataset.i;renderA()}});
+ $('tb-vela').onclick=()=>{fmt='vela';renderA()};$('tb-spray').onclick=()=>{fmt='spray';renderA()};
+ document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){fmt=fmt==='vela'?'spray':'vela';renderA();$('tb-'+fmt).focus()}});
+ renderA();
+}
+
+/* ---- layout measuring ---- */
+let W,H,u,portrait,M={},loaderOff={x:0,y:0},tile={},S1={},S2={},P;
+const FG=['note','award','pcard','hdisc','explore','title'].map($);
+function measure(){
+ W=innerWidth;H=innerHeight;portrait=W/H<=1;u=portrait?Math.min(W/390,H/844):Math.min(W/1440,H/900);
+ $('spacer').style.height=(H*1.91)+'px';
+ const tw=portrait?W*.5:W*.183,th=portrait?H*.32:H*.36;
+ tile={t:H*.6-th/2,b:H-(H*.6+th/2),l:(W-tw)/2,r:(W-tw)/2};
+ const a=$('sL').getBoundingClientRect(),b=$('sH').getBoundingClientRect();loaderOff={x:a.left-b.left,y:a.top-b.top};
+ FG.forEach(el=>{M[el.id]={top:el.offsetTop,h:el.offsetHeight,left:el.offsetLeft,w:el.offsetWidth}});
+ P=H*.91;
+ const pt=$('ptitle');pt.style.fontSize='';
+ if(portrait&&pt.offsetWidth>W-32*u)pt.style.fontSize=(parseFloat(getComputedStyle(pt).fontSize)*(W-32*u)/pt.offsetWidth)+'px';
+ const ptw=pt.offsetWidth,ptfs=parseFloat(getComputedStyle(pt).fontSize),cw=$('pcC').offsetWidth,ch=$('pcL').offsetHeight,dw=$('pdisc').offsetWidth;
+ if(!portrait){
+  const sc=88/104;
+  S1={tx:(W-ptw*sc)/2,ty:H*.092,sc,cx:(W-cw)/2,cy:H*.092+96*u,dx:(W-dw)/2,dy:H*.092+192*u,
+   L:[W*.125-72*u,H*.137-72*u,144*u,144*u],R:[W*.897-72*u,H*.225-72*u,144*u,144*u]};
+  const gw=W*.44-32*u,cxL=W-170*u-cw,rh=.58*(P-160*u)-16*u;
+  S2={tx:24*u,ty:22*u,sc:1,cx:cxL,cy:20*u,dx:cxL,dy:Math.max(92*u,20*u+ch+10*u),
+   L:[24*u,128*u,W*.56-32*u,P-144*u],R:[W-24*u-gw,P-16*u-rh,gw,rh],T:[W-24*u-gw,128*u,gw,.42*(P-160*u)]};
+ }else{
+  const sc=50/56;
+  S1={tx:(W-ptw*sc)/2,ty:H*.08,sc,cx:(W-cw)/2,cy:H*.08+58*u,dx:(W-dw)/2,dy:H*.08+150*u,
+   L:[14*u,H*.08+140*u,76*u,76*u],R:[W-14*u-76*u,H*.08+162*u,76*u,76*u]};
+  const cdw=W*.5-22*u,cdh=P*.33-12*u,ct=P-16*u-cdh;
+  S2={tx:16*u,ty:18*u,sc:1,cx:16*u,cy:76*u,dx:16*u,dy:Math.max(174*u,76*u+ch+12*u),
+   L:[16*u,Math.max(206*u,76*u+ch+52*u),W-32*u,0],R:[W-16*u-cdw,ct,cdw,cdh],T:[16*u,ct,cdw,cdh]};
+  S2.L[3]=ct-12*u-S2.L[1];
+ }
+ const T=$('tcard').style;T.left=S2.T[0]+'px';T.top=S2.T[1]+'px';T.width=S2.T[2]+'px';T.height=S2.T[3]+'px';
+ S1.ptfs=ptfs;
+}
+measure();addEventListener('resize',measure);
+
+/* ---- intro ---- */
+let t0=null,introDone=false,lenis=null;
+if(!RM&&window.Lenis){lenis=new Lenis({lerp:.1,smoothWheel:true,syncTouch:false});lenis.stop()}
+function start(){
+ if(t0!==null)return;t0=performance.now();stage.classList.remove('pre');
+ const p=video.play();if(p&&p.catch)p.catch(()=>{$('po').style.backgroundImage='url(img/vela-final.jpg)'});
+}
+if(RM){
+ t0=-1e9;stage.classList.remove('pre');introDone=true;
+ const toEnd=()=>{try{video.currentTime=Math.max(0,video.duration-.05)}catch(e){}};
+ video.addEventListener('loadedmetadata',toEnd);if(video.readyState>=1)toEnd();
+}else{
+ video.addEventListener('canplaythrough',start,{once:true});if(video.readyState>=4)start();
+ setTimeout(start,2500);
+}
+
+/* ---- links ---- */
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();
+ const g=a.dataset.go;
+ if(g==='top'||!V2){lenis?lenis.scrollTo(0):scrollTo({top:0,behavior:RM?'auto':'smooth'});return}
+ fmt=g==='spray'?'spray':'vela';renderA();
+ const y=$('aromas').getBoundingClientRect().top+(lenis?lenis.scroll:scrollY);
+ lenis?lenis.scrollTo(y,{duration:1.6}):scrollTo({top:y,behavior:RM?'auto':'smooth'});
+});
+
+function setRect(el,r){put(el,'left',px(r[0]));put(el,'top',px(r[1]));put(el,'width',px(r[2]));put(el,'height',px(r[3]))}
+/* ---- frame loop ---- */
+const shots=[...document.querySelectorAll('#pcard .shot')];
+let last=performance.now(),rotL=0,rotR=12,kT=0,curShot=0,ended=RM;
+video.addEventListener('ended',()=>{ended=true});
+const tl=$('tileL'),tr=$('tileR'),tc=$('tcard'),glow=$('glow'),cap=$('cap'),dim=$('dim'),rootS=document.documentElement.style;
+const C=new Map();
+const put=(el,p,v)=>{let m=C.get(el);if(!m)C.set(el,m={});if(m[p]!==v){m[p]=v;p.startsWith('--')?el.style.setProperty(p,v):el.style[p]=v}};
+const px=v=>v.toFixed(1)+'px';
+/* the finished jar, as it sits in the video frame (video pixels 1276x720) */
+const JB={x:485,y:258,w:310,h:400,fx:630,fy:450};
+let J={};
+function measureJar(){
+ const r=video.getBoundingClientRect(),so=stage.getBoundingClientRect().top;
+ const k=Math.max(r.width/1276,r.height/720),ox=r.left+(r.width-1276*k)/2,oy=r.top-so+(r.height-720*k)/2;
+ J={x:ox+JB.x*k,y:oy+JB.y*k,w:JB.w*k,h:JB.h*k,k};
+}
+measureJar();addEventListener('resize',()=>{measureJar();C.clear()});
+function frame(now){
+ if(lenis)lenis.raf(now);
+ const dt=Math.min(.1,(now-last)/1000);last=now;
+ const f=RM?1:1-(1-.14)**(dt*60);
+ const s=lenis?lenis.scroll:scrollY;
+ const t=t0===null?0:(now-t0)/1000;
+ if(!introDone&&t>=1.65){introDone=true;lenis&&lenis.start()}
+ if(t>5.3)ended=true;
+ /* intro */
+ const grow=RM?1:grow_e(clamp((t-.592)/.896));
+ put(document.documentElement,'--ct',px(lerp(tile.t,0,grow)));put(document.documentElement,'--cb',px(lerp(tile.b,0,grow)));
+ put(document.documentElement,'--cl',px(lerp(tile.l,0,grow)));put(document.documentElement,'--cr',px(lerp(tile.r,0,grow)));
+ put(document.documentElement,'--cr0',px(lerp(4,0,grow)));put(document.documentElement,'--sh',grow.toFixed(3));
+ const go=RM?0:clamp(1-grow*1.6);put(glow,'opacity',go.toFixed(3));put(glow,'visibility',go>0?'visible':'hidden');
+ put(cap,'opacity',(RM?0:1-clamp((t-.592)/.35)).toFixed(3));
+ const c=clamp(grow*1.4),col=`rgb(${Math.round(lerp(52,255,c))},${Math.round(lerp(64,255,c))},${Math.round(lerp(57,255,c))})`;
+ put(document.documentElement,'--navc',col);put(document.documentElement,'--tc',col);
+ put($('lg1'),'opacity',(1-c).toFixed(3));put($('lg2'),'opacity',c.toFixed(3));
+ const tp=RM?1:eIO(clamp((t-.96)/.528));
+ const cp=RM?1:eOC(clamp((t-1.168)/.32)),np=RM?1:eOC(clamp((t-1.232)/.368));
+ const intro={
+  title:[loaderOff.x*(1-tp),loaderOff.y*(1-tp),1],
+  award:[-(M.award.left+M.award.w+20)*(1-cp),0,1],
+  pcard:[(portrait?(W-M.pcard.left+20):-(M.pcard.left+M.pcard.w+20))*(1-cp),0,1],
+  note:[0,12*(1-np),np],hdisc:[0,12*(1-np),np],explore:[0,0,1]};
+ /* hero foreground */
+ const sc=Math.min(s,H*.91);
+ FG.forEach(el=>{
+  const m=M[el.id],i=intro[el.id],cy=m.top+m.h/2;
+  const o=clamp((cy-sc-.1*H)/Math.max(1,Math.min(.32*H,cy-.1*H)));
+  put(el,'translate',`${i[0].toFixed(1)}px ${(i[1]-sc).toFixed(1)}px`);
+  const op=i[2]*o;put(el,'opacity',op.toFixed(3));put(el,'visibility',op>0.002?'visible':'hidden');
+  put(el,'filter',o<1&&o>0?`blur(${((1-o)*6).toFixed(1)}px)`:'none');
+ });
+ /* montage */
+ if(t>=1.168){const tt=t-1.168,idx=RM?0:Math.floor(tt/2.08)%3;
+  if(idx!==curShot){shots[curShot].classList.remove('on');shots[idx].classList.add('on');curShot=idx}
+  put(shots[idx].firstElementChild,'--k',(RM?1:1+.06*((tt%2.08)/2.08)).toFixed(4));}
+ /* panel */
+ const pTop=Math.max(H-sc,.09*H);
+ put(panel,'transform',`translate3d(0,${pTop.toFixed(1)}px,0)`);
+ const g=clamp((sc-.375*H)/(.535*H));
+ put($('ptitle'),'transform',`translate(${lerp(S1.tx,S2.tx,g).toFixed(1)}px,${lerp(S1.ty,S2.ty,g).toFixed(1)}px) scale(${lerp(S1.sc,1,g).toFixed(4)})`);
+ const cT=`translate(${lerp(S1.cx,S2.cx,g).toFixed(1)}px,${lerp(S1.cy,S2.cy,g).toFixed(1)}px)`;
+ put($('pcC'),'transform',cT);put($('pcL'),'transform',cT);
+ const xo=clamp((g-.38)/.08);put($('pcC'),'opacity',(1-xo).toFixed(3));put($('pcL'),'opacity',xo.toFixed(3));
+ put($('pdisc'),'transform',`translate(${lerp(S1.dx,S2.dx,g).toFixed(1)}px,${lerp(S1.dy,S2.dy,g).toFixed(1)}px)`);
+ /* the finished candle leaves the hero, drops into the small tilted tile, then grows into the first photo */
+ const cov=(w,h)=>{const k=Math.max(w/1276,h/720);return[1276*k,clamp(w/2-JB.fx*k,w-1276*k,0),clamp(h/2-JB.fy*k,h-720*k,0)]};
+ const a=eIO(clamp(sc/(.375*H)));
+ let x,y,w,h,bg,rot;
+ if(g<=0){
+  const L=S1.L;x=lerp(J.x,L[0],a);y=lerp(J.y,L[1]+.625*H,a)-pTop;w=lerp(J.w,L[2],a);h=lerp(J.h,L[3],a);
+  const c1=cov(L[2],L[3]),v=[1276*J.k,-JB.x*J.k,-JB.y*J.k];bg=v.map((q,i)=>lerp(q,c1[i],a));
+  rotL=-12*a;
+ }else{
+  [x,y,w,h]=S1.L.map((q,i)=>lerp(q,S2.L[i],g));bg=cov(w,h);
+  rotL+=(-12*(1-g)-rotL)*f;
+ }
+ put(tl,'left','0px');put(tl,'top','0px');put(tl,'width',px(w));put(tl,'height',px(h));
+ put(tl,'transform',`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rotL.toFixed(2)}deg)`);
+ put(tl,'backgroundSize',`${bg[0].toFixed(1)}px auto`);put(tl,'backgroundPosition',`${bg[1].toFixed(1)}px ${bg[2].toFixed(1)}px`);
+ const pa=clamp(a*3);
+ put(tl,'borderRadius',px(lerp(0,14*u,pa)));
+ put(tl,'boxShadow',`0 ${(10*u).toFixed(1)}px ${(30*u).toFixed(1)}px rgba(36,44,39,${(.18*pa).toFixed(3)})`);
+ put(tl,'opacity',clamp(sc/(.025*H)).toFixed(3));
+ put(tl,'--io',clamp((g-.85)/.15).toFixed(3));
+ put(dim,'opacity',(.6*clamp(sc/(.45*H))).toFixed(3));
+ /* tray tile + text card */
+ setRect(tr,S1.R.map((v,i)=>lerp(v,S2.R[i],g)));
+ rotR+=(12*(1-g)-rotR)*f;put(tr,'transform',`rotate(${rotR.toFixed(2)}deg)`);
+ kT+=(clamp((g-.3)/.6)-kT)*f;
+ put(tc,'transform',`translate3d(${((1-eOC(kT))*(W-S2.T[0]+30)).toFixed(1)}px,0,0)`);
+ /* v2: stage scrolls away after the grid */
+ put(stage,'transform',V2&&s>H*.91?`translate3d(0,${(-(s-H*.91)).toFixed(1)}px,0)`:'none');
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
