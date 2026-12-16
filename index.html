@@ -357,6 +357,69 @@ html.v-go .v-rv{opacity:1;transform:none}
 </section>
 </div>
 <!--/STORY-->
+
+<!--SPRAY-->
+<style>
+#spray{position:relative;z-index:2;background:#efe2d0;color:var(--ink)}
+.spst{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
+.spst video,.spst .spo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:center/cover no-repeat}
+.spst .spg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,238,226,.96),rgba(246,238,226,.86) 30%,rgba(246,238,226,.35) 46%,transparent 62%);pointer-events:none}
+.spbeats{position:relative;margin-top:-100vh;margin-top:-100dvh;z-index:2}
+.spsec{position:relative;height:100vh;overflow:hidden}
+.spsec.last{height:140vh}
+#spray h2,#spray p{margin:0}
+#spray .v-echo{color:#5E927A;opacity:1}
+#spray .v-copy{opacity:.9}
+#spray .v-btn{background:var(--ink);color:var(--cream)}
+#spray .v-slide i{background:linear-gradient(90deg,currentColor 0 48%,rgba(52,64,57,.3) 48%)}
+@media (max-width:820px),(max-aspect-ratio:1/1){
+ .spst video,.spst .spo{top:auto;bottom:0;height:max(50vh,calc(100vw*1.1*9/16))}
+ .spst .spg{background:linear-gradient(#efe2d0 calc(100% - max(50vh,100vw*1.1*9/16)),rgba(239,226,208,0) calc(100% - max(50vh,100vw*1.1*9/16) + max(50vh,100vw*1.1*9/16)*.28))}
+ #spray .v-crumb{left:20px!important;top:84px!important}
+ #spray .v-big{left:18px!important;top:110px!important;font-size:min(17vw,72px)!important}
+ #spray .v-echo{left:20px!important;top:calc(122px + min(17vw,72px)*.95)!important;font-size:min(8.5vw,34px)!important}
+ #spray .v-copy{left:20px!important;top:calc(140px + min(17vw,72px)*.95 + min(8.5vw,34px)*1.2)!important;width:min(300px,84vw)!important}
+ #spray .two .v-echo{top:calc(122px + min(17vw,72px)*1.8)!important}
+ #spray .two .v-copy{top:calc(140px + min(17vw,72px)*1.8 + min(8.5vw,34px)*1.2)!important}
+ #spray .v-cta{left:20px!important;top:calc(150px + min(17vw,72px)*1.8 + min(8.5vw,34px)*1.2 + 60px)!important}
+}
+</style>
+<section id="spray" aria-label="Como nasce um home spray">
+ <div class="spst">
+  <div class="spo" style="background-image:url(img/sp-film.jpg)"></div>
+  <video id="spv" muted playsinline preload="auto" src="img/sp-film.mp4"></video>
+  <div class="spg"></div>
+ </div>
+ <div class="spbeats">
+  <div class="spsec"><div class="v-frame" id="sf1">
+   <div class="v-crumb" style="left:calc(var(--n)*93);top:calc(var(--n)*262)">Home spray<i></i><span>Essência</span></div>
+   <h2 class="v-big" style="left:calc(var(--n)*88);top:calc(var(--n)*300);font-size:calc(var(--n)*124)">ESSÊN<b>CIA</b></h2>
+   <p class="v-echo" style="left:calc(var(--n)*96);top:calc(var(--n)*420);font-size:calc(var(--n)*64)">gota a gota</p>
+   <p class="v-copy" style="left:calc(var(--n)*96);top:calc(var(--n)*520)">Os óleos de fragrância são medidos à mão, um a um, até o aroma ficar no ponto.</p>
+   <div class="v-slide" style="left:calc(var(--n)*96);top:calc(var(--n)*660)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg><i></i></div>
+  </div></div>
+  <div class="spsec"><div class="v-frame" id="sf2">
+   <div class="v-crumb" style="left:calc(var(--n)*97);top:calc(var(--n)*170)">Home spray<i></i><span>Envase</span></div>
+   <h2 class="v-big" style="left:calc(var(--n)*92);top:calc(var(--n)*210);font-size:calc(var(--n)*124)">ENVA<b>SE</b></h2>
+   <p class="v-echo" style="left:calc(var(--n)*98);top:calc(var(--n)*330);font-size:calc(var(--n)*64)">sem pressa</p>
+   <p class="v-copy" style="left:calc(var(--n)*97);top:calc(var(--n)*430)">A mistura desce pelo funil até o frasco de vidro, devagar, para não perder nada.</p>
+  </div></div>
+  <div class="spsec"><div class="v-frame" id="sf3">
+   <div class="v-crumb" style="left:calc(var(--n)*97);top:calc(var(--n)*200)">Home spray<i></i><span>Borrifar</span></div>
+   <h2 class="v-big" style="left:calc(var(--n)*92);top:calc(var(--n)*240);font-size:calc(var(--n)*124)">BORRI<b>FE</b></h2>
+   <p class="v-echo" style="left:calc(var(--n)*98);top:calc(var(--n)*360);font-size:calc(var(--n)*64)">no ar</p>
+   <p class="v-copy" style="left:calc(var(--n)*97);top:calc(var(--n)*460)">Um toque na válvula e a névoa pousa no linho, na cortina e no ar da casa.</p>
+  </div></div>
+  <div class="spsec last"><div class="v-frame two" id="sf4">
+   <div class="v-crumb" style="left:calc(var(--n)*97);top:calc(var(--n)*190)">Home spray<i></i><span>Pronto</span></div>
+   <h2 class="v-big" style="left:calc(var(--n)*92);top:calc(var(--n)*230);font-size:calc(var(--n)*124)">HOME<br><b>SPRAY</b></h2>
+   <p class="v-echo" style="left:calc(var(--n)*98);top:calc(var(--n)*460);font-size:calc(var(--n)*58)">par da vela</p>
+   <p class="v-copy" style="left:calc(var(--n)*97);top:calc(var(--n)*550)">Os cinco aromas da Livena também em spray, para renovar a casa entre um momento e outro.</p>
+   <div class="v-cta" style="left:calc(var(--n)*97);top:calc(var(--n)*660)"><a class="v-btn" href="#aromas" data-go="spray">Escolher meu aroma</a></div>
+  </div></div>
+ </div>
+</section>
+<!--/SPRAY-->
 <!--AROMAS-->
 <style>
 #aromas{position:relative;z-index:2;background:var(--cream);transition:background-color .6s ease;padding:clamp(56px,9vw,120px) clamp(16px,4vw,48px) clamp(56px,8vw,100px)}
@@ -440,7 +503,7 @@ const AR=[
  {n:'Lavanda do Campo',c:'#9C8AA8',t:'#ECE3EF',img:'img/vela-lavanda.webp',notes:'lavanda, bergamota, camomila',m:'Para os minutos antes de dormir.'},
  {n:'Chá Branco & Cedro',c:'#C6CFB7',t:'#E5EADF',img:'img/vela-cha-cedro.webp',notes:'chá branco, cedro, flor de laranjeira',m:'Para receber alguém em casa.'}];
 const FMT={vela:{f:'Vela de cera vegetal · pavio de algodão',img:'img/r-loop3.jpg',alt:'Vela Livena acesa em pote de cerâmica verde',pos:'50% 50%',tag:'VELA'},
- spray:{f:'Home spray · para o ar e os tecidos',img:'img/spray.webp',alt:'Frasco de home spray Livena sobre bandeja de madeira',pos:'50% 50%',tag:'SPRAY'}};
+ spray:{f:'Home spray · para o ar e os tecidos',img:'img/spray-ambar-salvia.webp',alt:'Home spray Livena Âmbar & Sálvia sobre pedra, com sálvia e linho',pos:'50% 50%',tag:'SPRAY'}};
 let fmt='vela',sel=0;
 function renderA(){
  if(!V2)return;
@@ -672,8 +735,8 @@ const t0=performance.now()+1e9*0;let shopIn=false;
 function loop(now){
   const g=lenis?lenis.scroll:scrollY;const top=story.offsetTop;const y=g-top;
  const s4=$('s4').offsetTop;
- const aro=$('aromas').getBoundingClientRect().top;
- const act=g>top-H*.95&&aro>0;filmEl.style.visibility=act?'visible':'hidden';
+ const aro=$('aromas').getBoundingClientRect().top,spT=$('spray').getBoundingClientRect().top;
+ const act=g>top-H*.95&&spT>0;filmEl.style.visibility=act?'visible':'hidden';
  vnav.classList.toggle('on',g>top-H*.1&&aro>80);
  if(!act){[v1,v3,vs].forEach(v=>{if(!v.paused)v.pause()});requestAnimationFrame(loop);return}
  /* film time: despejo over the hero scroll, essência over s3 arriving, acender as s4 docks */
@@ -703,6 +766,29 @@ function loop(now){
 }
 requestAnimationFrame(loop);
 window.__story=()=>({y:lenis?lenis.scroll:scrollY,want,t:vf.currentTime,shopIn});
+}
+</script>
+
+<script>
+{
+const sp=document.getElementById('spray'),v=document.getElementById('spv');
+const kids=['sf1','sf2','sf3','sf4'].flatMap(id=>[...document.getElementById(id).children]);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(x,a,b)=>clamp((x-a)/(b-a));
+let seeking=false,primed=false;v.addEventListener('seeked',()=>{seeking=false});
+const prime=()=>{if(primed)return;primed=true;const p=v.play();if(p&&p.then)p.then(()=>v.pause()).catch(()=>{primed=false})};
+v.addEventListener('loadeddata',prime);addEventListener('touchstart',prime,{passive:true,once:true});addEventListener('wheel',prime,{passive:true,once:true});
+function tick(){
+ const H=innerHeight,W=innerWidth,mob=W<=820||W/H<1,r=sp.getBoundingClientRect(),len=sp.offsetHeight-H;
+ if(r.top<H&&r.bottom>0){
+  const p=clamp(-r.top/len),D=v.duration||13.5,want=Math.min(D-.05,clamp(p/.9)*D);
+  if(!seeking&&v.readyState>=2&&Math.abs(v.currentTime-want)>1/30){seeking=true;try{v.currentTime=want}catch(e){seeking=false}}
+  const a=mob?22:H*80/900*.9-Math.max(70,H*.13)*.35,b=mob?74:H*80/900*.9+Math.max(70,H*.13);
+  for(const k of kids){const t=k.getBoundingClientRect().top,o=seg(t,a,b);
+   if(o>=1){if(k._o!==1){k.style.opacity='';k.style.filter='';k._o=1}}else{k.style.opacity=o.toFixed(3);k.style.filter=`blur(${((1-o)*9).toFixed(1)}px)`;k._o=o}}
+ }
+ requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
 }
 </script>
 </body>
