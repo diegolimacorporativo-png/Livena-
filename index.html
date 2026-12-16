@@ -264,20 +264,20 @@ html.v-go .v-rv{opacity:1;transform:none}
  .v-crumb{font-size:12px}.v-copy{font-size:13.5px;width:min(300px,82vw);line-height:1.55}.v-slide{display:none}
  #f1 .v-crumb{left:20px!important;top:84px!important}
  #f1 h1{left:18px!important;top:110px!important;font-size:calc(var(--m)*78)!important}
- #f1 .v-echo{left:auto!important;right:20px!important;top:112px!important;font-size:calc(var(--m)*30)!important;text-align:right}
- #f1 .v-copy{left:20px!important;top:calc(122px + var(--m)*140)!important}
- #f1 .v-cta{left:20px!important;top:calc(140px + var(--m)*212)!important}
+ #f1 .v-echo{left:auto!important;right:20px!important;top:auto!important;bottom:calc(100% - 110px - var(--m)*134);font-size:calc(var(--m)*28)!important;text-align:right}
+ #f1 .v-copy{left:20px!important;top:calc(140px + var(--m)*168)!important}
+ #f1 .v-cta{left:20px!important;top:calc(160px + var(--m)*246)!important}
  #f2 .v-crumb,#f3 .v-crumb{left:20px!important;top:84px!important}
  #f2 h2,#f3 h2{left:18px!important;top:110px!important;font-size:calc(var(--m)*64)!important}
- #f2 .v-echo,#f3 .v-echo{left:20px!important;top:calc(116px + var(--m)*60)!important;font-size:calc(var(--m)*34)!important}
- #f3 h2{font-size:calc(var(--m)*58)!important}#f3 .v-echo{top:calc(116px + var(--m)*104)!important}
- #f2 .v-copy{left:20px!important;top:calc(130px + var(--m)*104)!important}
- #f3 .v-copy{left:20px!important;top:calc(130px + var(--m)*146)!important}
+ #f2 .v-echo,#f3 .v-echo{left:20px!important;top:calc(122px + var(--m)*66)!important;font-size:calc(var(--m)*34)!important}
+ #f3 h2{font-size:calc(var(--m)*58)!important}#f3 .v-echo{top:calc(124px + var(--m)*108)!important}
+ #f2 .v-copy{left:20px!important;top:calc(140px + var(--m)*112)!important}
+ #f3 .v-copy{left:20px!important;top:calc(150px + var(--m)*160)!important}
  #acc .v-big{font-size:calc(var(--m)*84)}
  #acc .v-a1{left:18px!important;top:96px!important}#acc .v-a2{left:18px!important;top:auto!important;bottom:calc(var(--m)*90)}
  #f5{--n:min(100vw/390,100vh/844)}
  .v-head{top:84px;font-size:calc(var(--n)*44)}
- .v-sw{left:calc(50% - var(--n)*150);top:70px;width:calc(var(--n)*300);height:calc(var(--n)*124)}
+ .v-sw .v-ln{display:none}.v-sw{left:calc(50% - var(--n)*150);top:70px;width:calc(var(--n)*300);height:calc(var(--n)*124)}
  .v-spill{top:calc(96px + var(--n)*92)}.v-spill .v-btn{width:auto}
  .v-center{top:auto;bottom:calc(min(22vw,96px) + 200px)}
  .v-cards{inset:auto 0 calc(var(--n)*28 + 26px) 0;display:flex;gap:8px;padding:0 16px 4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -468,6 +468,13 @@ function measure(){
  tile={t:H*.6-th/2,b:H-(H*.6+th/2),l:(W-tw)/2,r:(W-tw)/2};
  const a=$('sL').getBoundingClientRect(),b=$('sH').getBoundingClientRect();loaderOff={x:a.left-b.left,y:a.top-b.top};
  const hd=$('hdisc');hd.style.top=($('title').offsetTop+$('title').offsetHeight+(portrait?18:36)*u)+'px';
+ /* portrait: fit the hero clip into the free band between the copy and the cards */
+ {const vv=$('video'),pp=$('po');
+  if(portrait){const top0=hd.offsetTop+hd.offsetHeight+10*u,bot=Math.min($('award').offsetTop,$('pcard').offsetTop)-4*u,avail=Math.max(120,bot-top0);
+   let h=avail/.503,w=h*1276/720;const wm=Math.min(2.6*W,1.5*H);if(w>wm){w=wm;h=w*720/1276}
+   const top=top0-.358*h+(avail-.503*h)/2;
+   [vv,pp].forEach(e=>{e.style.width=w+'px';e.style.height=h+'px';e.style.top=(top+h/2)+'px'})}
+  else [vv,pp].forEach(e=>{e.style.width='';e.style.height='';e.style.top=''})}
  FG.forEach(el=>{M[el.id]={top:el.offsetTop,h:el.offsetHeight,left:el.offsetLeft,w:el.offsetWidth}});
  P=H*.91;
  const pt=$('ptitle');pt.style.fontSize='';
