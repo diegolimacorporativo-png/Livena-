@@ -28,9 +28,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('#story a[href^="
 /* videos */
 const v1=$('v1'),vf=$('vf'),v3=$('v3'),vs=$('vs'),L1=$('L1'),LF=$('LF'),L3=$('L3'),shop=$('shop'),shopui=$('shopui'),acc=$('acc');
 const FD=21.35; let seeking=false,want=0,primed=false;
-vf.addEventListener('seeked',()=>{seeking=false});
-const prime=()=>{if(primed)return;primed=true;const p=vf.play();if(p&&p.then)p.then(()=>vf.pause()).catch(()=>{primed=false})};
-vf.addEventListener('loadeddata',prime);addEventListener('touchstart',prime,{passive:true,once:true});addEventListener('wheel',prime,{passive:true,once:true});
+const film=LivenaSeq(vf,'assets/seq/r-film/',321,15);
 if(RM){[v1,v3].forEach(v=>{v.removeAttribute('autoplay');v.pause()})}
 const play=(v,on)=>{if(RM)return;if(on&&v.paused){const p=v.play();p&&p.catch&&p.catch(()=>{})}else if(!on&&!v.paused)v.pause()};
 
@@ -49,7 +47,7 @@ function loop(now){
  /* film time: despejo over the hero scroll, essência over s3 arriving, acender as s4 docks */
  const a1=seg(y,0,1.45*H),a2=seg(y,1.45*H,2.45*H),a3=seg(y,2.45*H,s4);
  want=a1<1?a1*8.9:a2<1?lerp(8.9,18.6,a2):lerp(18.6,FD-.05,eIO(a3));
- if(!seeking&&vf.readyState>=2&&Math.abs(vf.currentTime-want)>1/30){seeking=true;try{vf.currentTime=want}catch(e){seeking=false}}
+ film.draw(want);
  const idle=y<6;
  L1.style.opacity=idle?1:clamp(1-y/(.12*H));play(v1,y<.15*H);
  LF.style.opacity=idle?0:1;
@@ -72,5 +70,5 @@ function loop(now){
  requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
-window.__story=()=>({y:lenis?lenis.scroll:scrollY,want,t:vf.currentTime,shopIn});
+window.__story=()=>({y:lenis?lenis.scroll:scrollY,want,shopIn});
 }

@@ -17,11 +17,13 @@ assets/
     kit-footer.css    kit ritual e rodapé
     insta.css         card do Instagram
   js/
+    seq.js            filmes da rolagem: sequência de quadros desenhada num canvas
     main.js           abertura, painel, aromas, links e rolagem suave (Lenis)
     story.js          filme da vela na rolagem e vitrine
     spray.js          filme do home spray na rolagem
   img/                fotos, logos e capas dos vídeos
-  video/              vídeos (.mp4, sem som)
+  video/              vídeos em loop (.mp4, sem som)
+  seq/                quadros dos filmes da rolagem (r-film: vela, sp-film: home spray), 15 por segundo
 ```
 
 ## Onde mudar o quê

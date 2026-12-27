@@ -73,7 +73,7 @@
 
 <div id="film" aria-hidden="true">
  <div class="v-ly" id="L1"><div class="v-po" style="background-image:url(assets/img/r-loop1.jpg)"></div><video id="v1" muted loop playsinline autoplay preload="auto" poster="assets/img/r-loop1.jpg" src="assets/video/r-loop1.mp4"></video></div>
- <div class="v-ly" id="LF" style="opacity:0"><div class="v-po" style="background-image:url(assets/img/r-film.jpg)"></div><video id="vf" muted playsinline preload="auto" src="assets/video/r-film.mp4"></video></div>
+ <div class="v-ly" id="LF" style="opacity:0"><div class="v-po" style="background-image:url(assets/img/r-film.jpg)"></div><canvas id="vf" width="960" height="540"></canvas></div>
  <div class="v-ly" id="L3" style="opacity:0"><div class="v-po" style="background-image:url(assets/img/r-film-end.jpg)"></div><video id="v3" muted loop playsinline preload="auto" poster="assets/img/r-loop3.jpg" src="assets/video/r-loop3.mp4"></video></div>
  <div class="v-fd"></div>
  <div class="v-sh"></div>
@@ -136,7 +136,7 @@
 <section id="spray" aria-label="Como nasce um home spray">
  <div class="spst">
   <div class="spo" style="background-image:url(assets/img/sp-film.jpg)"></div>
-  <video id="spv" muted playsinline preload="auto" src="assets/video/sp-film.mp4"></video>
+  <canvas id="spv" width="960" height="540"></canvas>
   <div class="spg"></div>
  </div>
  <div class="spbeats">
@@ -202,6 +202,7 @@
 
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/seq.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/story.js"></script>
 <script src="assets/js/spray.js"></script>
